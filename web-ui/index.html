@@ -79,7 +79,13 @@
                     </div>
 
                     <div class="test-results">
-                        <h3>Response</h3>
+                        <h3>cURL Command</h3>
+                        <div class="curl-command-container">
+                            <pre id="curlCommand" class="curl-command">Select an endpoint to see the cURL command</pre>
+                            <button id="copyCurlButton" class="btn btn-copy" style="display: none;">Copy</button>
+                        </div>
+                        
+                        <h3 style="margin-top: 1.5rem;">Response</h3>
                         <div id="responseStatus" class="response-status"></div>
                         <pre id="responseBody" class="response-body">Make a request to see the response</pre>
                     </div>

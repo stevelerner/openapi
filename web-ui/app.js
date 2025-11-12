@@ -258,6 +258,38 @@ function displayEndpointDetails(endpoint) {
         <p><strong>Description:</strong> ${operation.summary || operation.description || 'No description'}</p>
         <p><strong>Full URL:</strong> ${API_URLS[api]}${path}</p>
     `;
+    
+    // Generate and display curl command
+    generateCurlCommand(api, method, path);
+}
+
+// Generate cURL Command
+function generateCurlCommand(api, method, path) {
+    const url = `${API_URLS[api]}${path}`;
+    const curlPre = document.getElementById('curlCommand');
+    const copyBtn = document.getElementById('copyCurlButton');
+    
+    let curlCmd = `curl -X ${method} "${url}"`;
+    
+    // Add headers for POST/PUT/PATCH methods
+    if (['POST', 'PUT', 'PATCH'].includes(method)) {
+        curlCmd += ' \\\n  -H "Content-Type: application/json"';
+        curlCmd += ' \\\n  -d \'{"example": "data"}\'';
+    }
+    
+    curlPre.textContent = curlCmd;
+    copyBtn.style.display = 'inline-block';
+    
+    // Setup copy button
+    copyBtn.onclick = () => {
+        navigator.clipboard.writeText(curlCmd).then(() => {
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => {
+                copyBtn.textContent = originalText;
+            }, 2000);
+        });
+    };
 }
 
 // Test Endpoint
