@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenAPI Demo - API Catalog & Testing</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>OpenAPI Demo Platform</h1>
+                <p class="subtitle">Complete API Catalog, Documentation & Interactive Testing</p>
+            </div>
+            <div class="gateway-status">
+                <span class="status-indicator" id="gatewayStatus">●</span>
+                <span id="gatewayStatusText">Checking...</span>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab active" data-tab="catalog">API Catalog</button>
+            <button class="tab" data-tab="testing">API Testing</button>
+            <button class="tab" data-tab="docs">Documentation</button>
+            <button class="tab" data-tab="stats">Statistics</button>
+        </div>
+
+        <!-- Catalog Tab -->
+        <div class="tab-content active" id="catalog">
+            <div class="section">
+                <h2>Available APIs</h2>
+                <p class="section-description">Browse all available microservices in the platform</p>
+                <div id="serviceCards" class="service-cards">
+                    <div class="loading">Loading services...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testing Tab -->
+        <div class="tab-content" id="testing">
+            <div class="section">
+                <h2>Interactive API Testing</h2>
+                <p class="section-description">Test API endpoints with live requests and responses</p>
+                
+                <div class="test-panel">
+                    <div class="test-form">
+                        <div class="form-group">
+                            <label for="apiSelect">Select API Service:</label>
+                            <select id="apiSelect" class="form-control">
+                                <option value="">-- Select a service --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="endpointSelect">Select Endpoint:</label>
+                            <select id="endpointSelect" class="form-control" disabled>
+                                <option value="">-- Select an endpoint --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Endpoint Details:</label>
+                            <div id="endpointDetails" class="endpoint-details">
+                                Select an endpoint to see details
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <button id="testButton" class="btn btn-primary" disabled>
+                                Send Request
+                            </button>
+                            <button id="clearButton" class="btn btn-secondary">
+                                Clear Results
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="test-results">
+                        <h3>Response</h3>
+                        <div id="responseStatus" class="response-status"></div>
+                        <pre id="responseBody" class="response-body">Make a request to see the response</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Documentation Tab -->
+        <div class="tab-content" id="docs">
+            <div class="section">
+                <h2>API Documentation</h2>
+                <p class="section-description">Complete OpenAPI documentation for all services</p>
+                
+                <div class="docs-grid">
+                    <div class="doc-card">
+                        <h3>Products API</h3>
+                        <p>Product catalog management with categories, pricing, and inventory tracking</p>
+                        <div class="doc-links">
+                            <a href="http://localhost:8001/docs" target="_blank" class="doc-link">
+                                Interactive Docs (Swagger UI)
+                            </a>
+                            <a href="http://localhost:8001/openapi.json" target="_blank" class="doc-link">
+                                OpenAPI Spec (JSON)
+                            </a>
+                        </div>
+                        <div class="endpoints-summary">
+                            <strong>Key Endpoints:</strong>
+                            <ul>
+                                <li>GET /products - List all products</li>
+                                <li>GET /products/{id} - Get product details</li>
+                                <li>POST /products - Create new product</li>
+                                <li>PUT /products/{id} - Update product</li>
+                                <li>DELETE /products/{id} - Delete product</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="doc-card">
+                        <h3>Users API</h3>
+                        <p>User management with authentication, profiles, and role-based access control</p>
+                        <div class="doc-links">
+                            <a href="http://localhost:8002/docs" target="_blank" class="doc-link">
+                                Interactive Docs (Swagger UI)
+                            </a>
+                            <a href="http://localhost:8002/openapi.json" target="_blank" class="doc-link">
+                                OpenAPI Spec (JSON)
+                            </a>
+                        </div>
+                        <div class="endpoints-summary">
+                            <strong>Key Endpoints:</strong>
+                            <ul>
+                                <li>GET /users - List all users</li>
+                                <li>GET /users/{id} - Get user details</li>
+                                <li>POST /users - Create new user</li>
+                                <li>PUT /users/{id} - Update user</li>
+                                <li>POST /auth/login - Authenticate user</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="doc-card">
+                        <h3>Orders API</h3>
+                        <p>Order management with tracking, status updates, and payment processing</p>
+                        <div class="doc-links">
+                            <a href="http://localhost:8003/docs" target="_blank" class="doc-link">
+                                Interactive Docs (Swagger UI)
+                            </a>
+                            <a href="http://localhost:8003/openapi.json" target="_blank" class="doc-link">
+                                OpenAPI Spec (JSON)
+                            </a>
+                        </div>
+                        <div class="endpoints-summary">
+                            <strong>Key Endpoints:</strong>
+                            <ul>
+                                <li>GET /orders - List all orders</li>
+                                <li>GET /orders/{id} - Get order details</li>
+                                <li>POST /orders - Create new order</li>
+                                <li>PATCH /orders/{id}/status - Update order status</li>
+                                <li>GET /orders/stats/summary - Order statistics</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="doc-card">
+                        <h3>API Gateway</h3>
+                        <p>Central gateway providing unified access and service discovery</p>
+                        <div class="doc-links">
+                            <a href="http://localhost:8000/docs" target="_blank" class="doc-link">
+                                Interactive Docs (Swagger UI)
+                            </a>
+                            <a href="http://localhost:8000/openapi.json" target="_blank" class="doc-link">
+                                OpenAPI Spec (JSON)
+                            </a>
+                        </div>
+                        <div class="endpoints-summary">
+                            <strong>Key Endpoints:</strong>
+                            <ul>
+                                <li>GET /catalog - Complete API catalog</li>
+                                <li>GET /services - List all services</li>
+                                <li>GET /services/{id}/health - Service health</li>
+                                <li>GET /openapi/combined - Combined OpenAPI spec</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Tab -->
+        <div class="tab-content" id="stats">
+            <div class="section">
+                <h2>Platform Statistics</h2>
+                <p class="section-description">Real-time statistics and health metrics</p>
+                
+                <div id="statsCards" class="stats-cards">
+                    <div class="loading">Loading statistics...</div>
+                </div>
+
+                <div class="section" style="margin-top: 2rem;">
+                    <h3>Service Health Monitor</h3>
+                    <div id="healthMonitor" class="health-monitor">
+                        <div class="loading">Loading health status...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>OpenAPI Demo Platform • Built with FastAPI, Docker & Modern Web Technologies</p>
+            <p class="footer-links">
+                <a href="https://github.com/OAI/OpenAPI-Specification" target="_blank">OpenAPI Specification</a> •
+                <a href="https://fastapi.tiangolo.com/" target="_blank">FastAPI</a> •
+                <a href="https://www.docker.com/" target="_blank">Docker</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

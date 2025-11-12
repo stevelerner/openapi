@@ -1,0 +1,96 @@
+version: '3.8'
+
+services:
+  # Products API Service
+  products-api:
+    build:
+      context: ./services/products-api
+    container_name: products-api
+    ports:
+      - "8001:8000"
+    environment:
+      - SERVICE_NAME=Products API
+      - SERVICE_VERSION=1.0.0
+    networks:
+      - api-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Users API Service
+  users-api:
+    build:
+      context: ./services/users-api
+    container_name: users-api
+    ports:
+      - "8002:8000"
+    environment:
+      - SERVICE_NAME=Users API
+      - SERVICE_VERSION=1.0.0
+    networks:
+      - api-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Orders API Service
+  orders-api:
+    build:
+      context: ./services/orders-api
+    container_name: orders-api
+    ports:
+      - "8003:8000"
+    environment:
+      - SERVICE_NAME=Orders API
+      - SERVICE_VERSION=1.0.0
+    networks:
+      - api-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # API Gateway/Catalog Service
+  api-gateway:
+    build:
+      context: ./services/api-gateway
+    container_name: api-gateway
+    ports:
+      - "8000:8000"
+    environment:
+      - PRODUCTS_API_URL=http://products-api:8000
+      - USERS_API_URL=http://users-api:8000
+      - ORDERS_API_URL=http://orders-api:8000
+    depends_on:
+      - products-api
+      - users-api
+      - orders-api
+    networks:
+      - api-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Web UI
+  web-ui:
+    build:
+      context: ./web-ui
+    container_name: openapi-web-ui
+    ports:
+      - "3000:80"
+    depends_on:
+      - api-gateway
+    networks:
+      - api-network
+
+networks:
+  api-network:
+    driver: bridge
+
